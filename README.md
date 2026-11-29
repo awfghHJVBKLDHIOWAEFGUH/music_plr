@@ -73,4 +73,4 @@ Prebuilt Linux and Windows assets are available on the [v1.7.0-tiny-skia.2 relea
 
 The v1.7.0 release has no macOS build. Do not use `scripts/install.sh` on macOS. Older macOS builds are untested.
 
-This Fork achieves such low memory usages by making the CPU render the GUI, this may result in higher CPU usage
+This Fork achieves such low memory usages by making the CPU render the GUI, this may result in higher CPU usage on older CPUs (if you are on a CPU made in the last 10 years you shouldnt feel a difference)
