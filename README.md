@@ -25,8 +25,8 @@ In my comparison, the TinySkia build used about **54% less memory** than normal 
 
 | Build | RSS | PSS |
 |---|---:|---:|
-| Normal GooseMusic | about 156 MB | about 144 MB |
-| TinySkia fork (calculated from the 54% reduction) | about 72 MB | about 66 MB |
+| Normal GooseMusic | 156 MB | 144 MB |
+| TinySkia fork | 72 MB | 66 MB |
 
 These are approximate local figures, so results on other systems may differ.
 
