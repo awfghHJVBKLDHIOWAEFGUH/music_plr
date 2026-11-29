@@ -44,10 +44,6 @@ The existing X11 and Wayland features are still enabled. Compared with upstream 
 
 In short, the interface is drawn with TinySkia, and updates come from this fork's releases. Builds and runtime checks have passed on Linux x86_64 and on a Win11 VM but other platforms still need real testing.
 
-## Known issue
-
-Very long track titles can overlap the next row in the upright track list. This is a tiny visual artifact that doesnt ruin the experience.
-
 ## Build
 
 You need the Rust toolchain.
