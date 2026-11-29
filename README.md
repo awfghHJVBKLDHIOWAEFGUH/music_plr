@@ -48,11 +48,7 @@ Very long track titles can overlap the next row in the upright track list.
 
 ## Build
 
-You need the Rust toolchain. On Ubuntu, install the same system packages as the release workflow:
-
-```bash
-sudo apt-get install libgtk-3-dev libasound2-dev libwayland-dev libxkbcommon-dev libx11-dev libxrandr-dev
-```
+You need the Rust toolchain.
 
 ```bash
 git clone --branch migration/upstream-v1.7.0-tiny-skia https://github.com/awfghHJVBKLDHIOWAEFGUH/music_plr.git
@@ -74,3 +70,4 @@ Prebuilt Linux and Windows assets are available on the [v1.7.0-tiny-skia.2 relea
 ## Warning
 
 The v1.7.0 release has no macOS build. Do not use `scripts/install.sh` on macOS. Older macOS builds are untested.
+This Fork achieves such low memory usages by making the CPU render the GUI, this may result in higher CPU usage
