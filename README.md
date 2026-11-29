@@ -2,7 +2,7 @@
 
 This is my TinySkia fork of GooseMusic. It is currently based on GooseMusic v1.7.0 and uses Iced's TinySkia renderer instead of WGPU.
 
-The v1.7.0 renderer changes are on the [release-prep/tiny-skia-v1.5.5 branch](https://github.com/awfghHJVBKLDHIOWAEFGUH/music_plr/tree/release-prep/tiny-skia-v1.5.5).
+The v1.7.0 code is on the [migration/upstream-v1.7.0-tiny-skia branch](https://github.com/awfghHJVBKLDHIOWAEFGUH/music_plr/tree/migration/upstream-v1.7.0-tiny-skia). The `master` branch holds older code (version 1.3.16) that still builds with WGPU.
 
 ## Changes
 
@@ -10,18 +10,25 @@ The v1.7.0 renderer changes are on the [release-prep/tiny-skia-v1.5.5 branch](ht
 - Uses Iced `0.14`.
 - Uses `iced_tiny_skia 0.14.1` and `tiny-skia 0.11.4`.
 - Enables Iced's `tiny-skia` feature and removes its explicit `wgpu` feature.
-- Keeps the `image`, `svg`, `tokio`, `canvas`, `advanced`, `crisp`, `web-colors`, `thread-pool`, `x11`, and `wayland` features.
+- Keeps the `image`, `svg`, `tokio`, `canvas`, `advanced`, `crisp`, `web-colors`, `x11`, and `wayland` features.
 - Updates `Cargo.lock`.
 - Includes the upstream v1.5.2–v1.7.0 changes, including the InnerTube migration (replacing the Python/`ytmusicapi` search path) and multi-author tracks.
-- Keeps the fork's GitHub Releases updater and cross-platform release packaging.
+- Keeps the fork's GitHub Releases updater, with release packaging for Linux and Windows.
 
 The renderer change removes WGPU from the active dependency graph. The v1.7.0 lockfile diff has 13 insertions and 315 deletions; some inactive WGPU-named package records remain, but no WGPU crate is in the active dependency graph or release binary.
 
-The release workflow builds Linux and Windows assets. It also creates SHA-256 sidecars and a Windows Inno Setup installer. GitHub Releases are created as drafts.
+The release workflow builds Linux and Windows assets with SHA-256 sidecars.
 
 ## Memory usage
 
-In my comparison, normal GooseMusic used **122 MiB RSS and 122 MiB PSS**. This TinySkia build used **44 MiB RSS and 44 MiB PSS** — roughly **64% less** in both measurements.
+In my comparison, the TinySkia build used about **54% less memory** than normal GooseMusic.
+
+| Build | RSS | PSS |
+|---|---:|---:|
+| Normal GooseMusic | about 156 MB | about 144 MB |
+| TinySkia fork (calculated from the 54% reduction) | about 72 MB | about 66 MB |
+
+These are approximate local figures, so results on other systems may differ.
 
 ## Build and testing
 
@@ -31,9 +38,9 @@ I tested audio playback, album artwork, mosaic rendering, and SVG rendering loca
 
 ## Cross-platform compatibility
 
-The existing X11 and Wayland features are still enabled. I only changed the renderer configuration; the upstream audio, providers, playback, media controls, file handling, and platform-specific application code were left alone. The upstream v1.5.2–v1.7.0 changes come from GooseMusic itself.
+The existing X11 and Wayland features are still enabled. Compared with upstream v1.7.0, this fork changes the renderer configuration and lockfile, the updater, the release workflows, the install script, and the README. The rest of the application source, including audio, providers, playback, media controls, and file handling, matches upstream.
 
-In short, the interface is drawn with TinySkia now. The rest of the app is still GooseMusic. Builds and runtime checks have passed on Linux x86_64, but other platforms still need testing.
+In short, the interface is drawn with TinySkia, and updates come from this fork's releases. Builds and runtime checks have passed on Linux x86_64, but other platforms still need testing.
 
 ## Known issue
 
@@ -41,25 +48,29 @@ Very long track titles can overlap the next row in the upright track list.
 
 ## Build
 
-You need the Rust toolchain.
+You need the Rust toolchain. On Ubuntu, install the same system packages as the release workflow:
 
 ```bash
-git clone --branch release-prep/tiny-skia-v1.5.5 https://github.com/awfghHJVBKLDHIOWAEFGUH/music_plr.git
+sudo apt-get install libgtk-3-dev libasound2-dev libwayland-dev libxkbcommon-dev libx11-dev libxrandr-dev
+```
+
+```bash
+git clone --branch migration/upstream-v1.7.0-tiny-skia https://github.com/awfghHJVBKLDHIOWAEFGUH/music_plr.git
 cd music_plr
 cargo build --release --locked
 ```
 
-The binary is in `target/release/`.
+The binary is in `target/release/`. At runtime, `yt-dlp` is needed for YouTube streaming and downloads (the app can download it for you), and Linux media controls need a D-Bus session bus.
 
-Prebuilt `v1.5.5-tiny-skia.1` assets are available on [GitHub Releases](https://github.com/awfghHJVBKLDHIOWAEFGUH/music_plr/releases), including Linux and macOS install assets and the Windows installer.
+Prebuilt Linux and Windows assets are available on the [v1.7.0-tiny-skia.2 release](https://github.com/awfghHJVBKLDHIOWAEFGUH/music_plr/releases/tag/v1.7.0-tiny-skia.2).
 
 ## Links
 
-- [TinySkia v1.5.5 branch](https://github.com/awfghHJVBKLDHIOWAEFGUH/music_plr/tree/release-prep/tiny-skia-v1.5.5)
-- [TinySkia v1.5.5 migration commit 6b88926](https://github.com/awfghHJVBKLDHIOWAEFGUH/music_plr/commit/6b88926036a1e957a0b2c588be784cccdace2908)
-- [Release v1.5.5-tiny-skia.1](https://github.com/awfghHJVBKLDHIOWAEFGUH/music_plr/releases/tag/v1.5.5-tiny-skia.1)
+- [TinySkia v1.7.0 branch](https://github.com/awfghHJVBKLDHIOWAEFGUH/music_plr/tree/migration/upstream-v1.7.0-tiny-skia)
+- [Release commit 3f351c5](https://github.com/awfghHJVBKLDHIOWAEFGUH/music_plr/commit/3f351c5487c1ce543aab3ea8cdeb00ce6f7867cc)
+- [Release v1.7.0-tiny-skia.2](https://github.com/awfghHJVBKLDHIOWAEFGUH/music_plr/releases/tag/v1.7.0-tiny-skia.2)
 - [Original GooseMusic project](https://github.com/GooseOb/music_plr)
 
-## WARNING
+## Warning
 
-MacOS build was removed from 1.7.0 release every other release still is compatible with MacOS
+The v1.7.0 release has no macOS build. Do not use `scripts/install.sh` on macOS. Older macOS builds are untested.
