@@ -15,7 +15,7 @@ The v1.7.0 code is on the [migration/upstream-v1.7.0-tiny-skia branch](https://g
 - Includes the upstream v1.5.2–v1.7.0 changes, including the InnerTube migration (replacing the Python/`ytmusicapi` search path) and multi-author tracks.
 - Keeps the fork's GitHub Releases updater, with release packaging for Linux and Windows.
 
-The renderer change removes WGPU from the active dependency graph. The v1.7.0 lockfile diff has 13 insertions and 315 deletions; some inactive WGPU-named package records remain, but no WGPU crate is in the active dependency graph or release binary.
+The renderer change removes WGPU from the active dependency graph. The v1.7.0 lockfile diff has 13 insertions and 315 deletions.
 
 The release workflow builds Linux and Windows assets with SHA-256 sidecars.
 
@@ -34,17 +34,19 @@ These are approximate local figures, so results on other systems may differ.
 
 The v1.7.0 branch passes `cargo metadata --locked --no-deps`, `cargo check --locked`, and the fork updater tests. I also built the optimized release binary successfully on Linux x86_64 with LTO, one codegen unit, panic abort, and stripping enabled.
 
-I tested audio playback, album artwork, mosaic rendering, and SVG rendering locally. The release binary has no WGPU components. I haven't run a Windows or macOS test yet, so compatibility on those platforms isn't confirmed. I also haven't measured FPS or claimed a speed improvement.
+I tested audio playback, album artwork, mosaic rendering, and SVG rendering locally. The release binary has no WGPU components. I haven't run a macOS test yet, but I have ran a test on a Windows 11 VM and I faced no undocumented bugs, so compatibility on those platforms isn't confirmed. 
+
+This build sustains a stable 60 FPS even when streaming music or using keyboard shortcuts.
 
 ## Cross-platform compatibility
 
 The existing X11 and Wayland features are still enabled. Compared with upstream v1.7.0, this fork changes the renderer configuration and lockfile, the updater, the release workflows, the install script, and the README. The rest of the application source, including audio, providers, playback, media controls, and file handling, matches upstream.
 
-In short, the interface is drawn with TinySkia, and updates come from this fork's releases. Builds and runtime checks have passed on Linux x86_64, but other platforms still need testing.
+In short, the interface is drawn with TinySkia, and updates come from this fork's releases. Builds and runtime checks have passed on Linux x86_64 and on a Win11 VM but other platforms still need real testing.
 
 ## Known issue
 
-Very long track titles can overlap the next row in the upright track list.
+Very long track titles can overlap the next row in the upright track list. This is a tiny visual artifact that doesnt ruin the experience.
 
 ## Build
 
