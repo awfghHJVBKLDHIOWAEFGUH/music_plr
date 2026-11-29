@@ -2,7 +2,7 @@
 
 This is my TinySkia fork of GooseMusic. It is currently based on GooseMusic v1.7.0 and uses Iced's TinySkia renderer instead of WGPU.
 
-The v1.7.0 code is on the [migration/upstream-v1.7.0-tiny-skia branch](https://github.com/awfghHJVBKLDHIOWAEFGUH/music_plr/tree/migration/upstream-v1.7.0-tiny-skia). The `master` branch holds older code (version 1.3.16) that still builds with WGPU.
+The v1.7.0 code is on the [migration/upstream-v1.7.0-tiny-skia branch](https://github.com/awfghHJVBKLDHIOWAEFGUH/music_plr/tree/migration/upstream-v1.7.0-tiny-skia).
 
 ## Changes
 
